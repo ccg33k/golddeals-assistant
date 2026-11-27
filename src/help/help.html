@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Gold Deals Assistant</title>
+  <link rel="icon" href="../../icons/icon-32.png">
+  <link rel="stylesheet" href="help.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon-128.png" alt="" width="56" height="56">
+    <div>
+      <h1>Gold Deals Assistant</h1>
+      <p class="sub">See the real price per gram of gold and silver on Myntra — and, if you want, let the extension do the checkout clicks for you. <span id="version"></span>
+        <a href="https://github.com/ccg33k/golddeals-assistant/releases/latest" target="_blank" rel="noopener">Check for a newer version</a></p>
+    </div>
+  </header>
+
+  <aside class="warning">
+    <strong>Please read:</strong> this is an unofficial tool, not made by or connected to Myntra, PhonePe or any bank.
+    When you start an auto-checkout it places a real order with real money. You always enter the OTP yourself —
+    check the amount before you do.
+  </aside>
+
+  <section>
+    <h2>1. One-time setup (2 minutes)</h2>
+    <ol>
+      <li><strong>Pin the button.</strong> Click the puzzle-piece icon next to Chrome's address bar and click the pin next to
+        <em>Gold Deals Assistant</em>. A gold-coin button appears.</li>
+      <li><strong>Create a master passphrase.</strong> Click the gold-coin button and choose a passphrase of at least 8
+        characters. It locks your saved cards. It is never stored anywhere, so it <em>cannot be recovered</em> — write it down
+        somewhere safe.</li>
+      <li><strong>Save a card (optional).</strong> Only needed if you want the card filled in for you on PhonePe's payment page.
+        Leaving the CVV empty is the safest choice: you then type the CVV yourself at payment time.</li>
+    </ol>
+    <p class="note">Only want the price-per-gram check? You can skip steps 2 and 3.</p>
+  </section>
+
+  <section>
+    <h2>2. Check a price</h2>
+    <p>Open any gold or silver <strong>coin or bar</strong> on <a href="https://www.myntra.com/gold-coin" target="_blank" rel="noopener">myntra.com</a>.
+      A small box appears in the bottom-right corner with:</p>
+    <table>
+      <tr><th>Selling price</th><td>Myntra's price after its discount.</td></tr>
+      <tr><th>Best price (CODE)</th><td>The price with the best coupon Myntra offers <em>your</em> account, if there is one.</td></tr>
+      <tr><th>Weight</th><td>Read from the product name or description.</td></tr>
+      <tr><th>Purity</th><td>As hallmarked: 999, 995, 916 (22K)… "995 assumed" means the listing only says 24K, so the lower 24K
+        purity is used — a guess never makes a deal look better than it is.</td></tr>
+      <tr><th>Rate per gram</th><td>Price ÷ weight.</td></tr>
+      <tr><th>Rate per pure gram</th><td>Price ÷ (weight × purity). Use this to compare a 22K coin with a 24K bar fairly.</td></tr>
+    </table>
+    <p class="note">No box? It appears for real gold, silver and platinum coins and bars — not for plated or "gold-toned"
+      jewellery. Refresh the page if it was still loading. The <strong>–</strong> button in the box's corner shrinks it.</p>
+  </section>
+
+  <section>
+    <h2>3. Buy with auto-checkout (optional)</h2>
+    <p><strong>Before you start:</strong> be logged in to Myntra, have a delivery address saved, and — if you want your card filled —
+      unlock the card vault from the gold-coin button.</p>
+    <p>On the product page, press <strong>Start auto-checkout</strong> and confirm. The extension then:</p>
+    <ol>
+      <li>adds <strong>one</strong> unit of the item to your bag,</li>
+      <li>moves everything else in your bag to your wishlist (nothing is deleted),</li>
+      <li>applies the best coupon — or asks you whether to continue without one,</li>
+      <li>checks the bag once more, places the order and confirms your saved address,</li>
+      <li>picks UPI → Scan &amp; Pay → Pay now, which opens PhonePe's payment page,</li>
+      <li>on PhonePe, fills your saved card — and presses Proceed only if the CVV is saved and PhonePe's amount matches
+        your bag total. If the amount can't be read or the vault is locked, it leaves the rest to you
+        (<em>Fill selected card</em> fills the card once you've unlocked).</li>
+    </ol>
+    <p><strong>You</strong> then enter the OTP from your bank. The extension never sees or enters the OTP.</p>
+    <p>It <strong>stops by itself</strong> if the bag holds anything other than exactly one unit of your item, if PhonePe asks for
+      a different amount than your bag total, or if a page does not look as expected — and asks first if the bag total is
+      noticeably higher than the price you agreed to (the coupon price, or the selling price if you continued without a
+      coupon). Every stop shows a message in the box. The automatic fill only happens on the PhonePe page that opens right
+      after its own Pay now click, never on other PhonePe payments.</p>
+  </section>
+
+  <section>
+    <h2>4. Stop at any time</h2>
+    <p>Press <strong>Abort</strong> in the box on the page, or open the gold-coin button and press <strong>Abort</strong>.
+      The extension stops before its next click. A run that is more than 15 minutes old is ignored automatically.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li><strong>The vault locks itself</strong> 30 minutes after you unlock it, when Chrome closes, and when the extension is
+        reloaded or updated. If it locks during a checkout, unlock it from the gold-coin button and press
+        <em>Fill selected card</em> in the box on PhonePe's page — then press Proceed yourself.</li>
+      <li><strong>Myntra's mobile site</strong> (for example with Chrome's device emulation on) has no "Scan &amp; Pay". There the
+        run ends at the payment page and you choose how to pay; on PhonePe's page the box offers <em>Fill selected card</em>.</li>
+      <li><strong>Forgot your passphrase?</strong> It can't be recovered. In the gold-coin window, click
+        <em>Forgot passphrase? Delete vault</em> twice to remove the vault and saved cards, then start again.</li>
+      <li><strong>Your data stays on this computer.</strong> No server, no tracking. Cards are encrypted with your passphrase.</li>
+      <li><strong>Just updated the extension?</strong> Refresh (F5) any Myntra tabs that were already open.</li>
+      <li><strong>Something stopped working?</strong> Myntra sometimes changes its pages. First check you have the
+        <a href="https://github.com/ccg33k/golddeals-assistant/releases/latest" target="_blank" rel="noopener">latest version</a>,
+        then note the message in the box and
+        <a href="https://github.com/ccg33k/golddeals-assistant/issues" target="_blank" rel="noopener">report it</a>
+        — never include card numbers, OTPs or your passphrase.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="https://github.com/ccg33k/golddeals-assistant#readme" target="_blank" rel="noopener">Full guide and answers to common questions</a>
+    · <a href="https://github.com/ccg33k/golddeals-assistant/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+    · Free and open source (MIT licence), provided without warranty.
+  </footer>
+  <script src="help.js"></script>
+</body>
+</html>

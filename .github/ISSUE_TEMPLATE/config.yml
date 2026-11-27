@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/ccg33k/golddeals-assistant/security/advisories/new
+    about: Report privately. Please do not open a public issue for security problems.
+  - name: How to install and use
+    url: https://github.com/ccg33k/golddeals-assistant#readme
+    about: Step-by-step guide and answers to common questions.

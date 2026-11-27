@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Gold Deals Assistant",
+  "version": "1.0.0",
+  "description": "Unofficial helper for gold and silver on Myntra: price per gram and per pure gram, best coupon price, assisted checkout.",
+  "homepage_url": "https://github.com/ccg33k/golddeals-assistant",
+  "minimum_chrome_version": "103",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "alarms"],
+  "background": { "service_worker": "src/background/service-worker.js" },
+  "action": {
+    "default_title": "Gold Deals Assistant",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.myntra.com/*"],
+      "run_at": "document_idle",
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/selectors.js",
+        "src/shared/dom.js",
+        "src/shared/metal.js",
+        "src/shared/flow-state.js",
+        "src/shared/panel.js",
+        "src/shared/myntra-api.js",
+        "src/content/myntra-product.js",
+        "src/content/myntra-cart.js",
+        "src/content/myntra-checkout.js",
+        "src/content/myntra-main.js"
+      ]
+    },
+    {
+      "matches": ["https://*.phonepe.com/transact/*"],
+      "run_at": "document_idle",
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/selectors.js",
+        "src/shared/dom.js",
+        "src/shared/metal.js",
+        "src/shared/flow-state.js",
+        "src/shared/panel.js",
+        "src/content/phonepe-gateway.js"
+      ]
+    }
+  ]
+}

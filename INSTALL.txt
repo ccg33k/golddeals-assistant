@@ -1,0 +1,55 @@
+GOLD DEALS ASSISTANT — HOW TO INSTALL
+=====================================
+
+You are looking at the unzipped extension. Chrome runs the extension from this
+folder, so do not delete, rename or move it after step 4.
+
+BEFORE YOU START: rename this folder to just "golddeals-assistant" and move it
+somewhere it can stay (e.g. Documents). Do this BEFORE step 4 — once Chrome has
+loaded the folder, renaming or moving it breaks the extension, and loading it
+again from the new place starts over with no saved cards.
+
+1. Open Google Chrome and type this in the address bar, then press Enter:
+       chrome://extensions
+
+2. Turn on "Developer mode" (the switch in the top-right corner).
+
+3. Click "Load unpacked" (top-left).
+
+4. Choose THIS folder — the one that contains the file "manifest.json" —
+   and click "Select Folder".
+
+5. Click the puzzle-piece icon next to Chrome's address bar and pin
+   "Gold Deals Assistant", so its gold-coin button is always visible.
+
+6. Click the gold-coin button. A window opens with the first steps:
+   create a master passphrase, then (optionally) save a card.
+
+7. Open any gold or silver coin or bar on www.myntra.com. A small box in the
+   bottom-right corner shows the price per gram and per pure gram.
+
+UPDATING LATER (updates go into this same folder)
+  New versions: https://github.com/ccg33k/golddeals-assistant/releases/latest
+  (On GitHub, "Watch -> Custom -> Releases" tells you when one comes out.)
+
+  Put the new files INTO THIS SAME FOLDER, replacing the old ones:
+    Windows: right-click the new ZIP -> Extract All... -> Browse... -> choose
+             this folder -> Extract -> "Replace the files in the destination".
+    Mac:     double-click the new ZIP, open the new folder, select everything
+             inside it, drag it into this folder and choose Replace.
+  Then on chrome://extensions press the circular "reload" arrow on the
+  extension's card, check its version number changed, and refresh any open
+  Myntra tabs. Your saved cards stay.
+
+  Do NOT press "Load unpacked" for the new folder: that adds a second copy with
+  no saved cards. Removing the extension deletes its saved cards.
+
+Chrome may show a message about "developer mode extensions" when it starts.
+That is normal for extensions installed this way; click the X to close it.
+
+Full guide, safety notes and help:
+  https://github.com/ccg33k/golddeals-assistant#readme
+
+This is an unofficial tool, not affiliated with Myntra, PhonePe or any bank.
+It can spend real money when you ask it to. Always check the amount before
+entering your OTP. Provided as-is, without warranty (see LICENSE).

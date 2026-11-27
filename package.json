@@ -1,0 +1,16 @@
+{
+  "name": "golddeals-assistant",
+  "private": true,
+  "description": "Chrome extension: per-gram gold/silver rates and assisted checkout on Myntra. The version lives in manifest.json.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-syntax.mjs",
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gold Deals Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon-32.png" alt="" width="22" height="22">
+    <h1>Gold Deals Assistant</h1>
+    <a id="help-link" href="../help/help.html" target="_blank" rel="noopener">How to use</a>
+  </header>
+
+  <!-- What to do next, based on the vault and cards -->
+  <p id="next-step" class="next-step"></p>
+
+  <!-- 1. What the automation is doing right now -->
+  <section>
+    <h2>Auto-checkout</h2>
+    <div id="flow-status">Nothing running.</div>
+    <button id="abort-button" hidden>Abort</button>
+  </section>
+
+  <!-- 2. Vault: create / unlock / lock / reset -->
+  <section>
+    <h2>Card vault <span id="vault-badge"></span></h2>
+
+    <form id="create-form" hidden>
+      <p class="hint">Choose a master passphrase. It encrypts the cards you save and is never stored anywhere —
+        if you forget it, it cannot be recovered. Write it down somewhere safe.</p>
+      <input id="create-passphrase" type="password" placeholder="Master passphrase (8+ characters)" autocomplete="new-password" required minlength="8">
+      <input id="create-passphrase-repeat" type="password" placeholder="Type it again" autocomplete="new-password" required minlength="8">
+      <button>Create vault</button>
+    </form>
+
+    <form id="unlock-form" hidden>
+      <input id="unlock-passphrase" type="password" placeholder="Master passphrase" autocomplete="off" required>
+      <button>Unlock</button>
+      <button type="button" id="reset-button" class="link">Forgot passphrase? Delete vault</button>
+    </form>
+
+    <div id="unlocked-actions" hidden>
+      <p class="hint">Unlocked. It locks itself 30 minutes after unlocking, and when Chrome closes.</p>
+      <button id="lock-button">Lock now</button>
+    </div>
+  </section>
+
+  <!-- 3. Saved cards: choose the default, delete -->
+  <section id="cards-section" hidden>
+    <h2>Saved cards</h2>
+    <div id="card-list"></div>
+    <p class="hint">The selected card is filled in on PhonePe's payment page. You can change it at any time.</p>
+  </section>
+
+  <!-- 4. Add a card (only while unlocked) -->
+  <section id="add-card-section" hidden>
+    <h2>Add a card</h2>
+    <form id="add-card-form" autocomplete="off">
+      <input id="card-label" placeholder="Label, e.g. HDFC Infinia" required maxlength="30">
+      <input id="card-number" placeholder="Card number" inputmode="numeric" required>
+      <input id="card-name" placeholder="Name on card" required>
+      <div class="row">
+        <input id="card-expiry" placeholder="MM/YY" required maxlength="5">
+        <input id="card-cvv" type="password" placeholder="CVV (optional)" inputmode="numeric" maxlength="4">
+      </div>
+      <p class="hint">With a saved CVV, auto-checkout presses Proceed on PhonePe for you when the amount matches.
+        Leave it empty to type it and press Proceed yourself — the safest choice.</p>
+      <button>Save card</button>
+    </form>
+  </section>
+
+  <div id="error" class="error" role="alert"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/flow-state.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

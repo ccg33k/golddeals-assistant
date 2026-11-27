@@ -1,0 +1,65 @@
+name: Something doesn't work
+description: A step stopped, the numbers look wrong, or the box doesn't appear.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste card numbers, CVVs, OTPs, your passphrase, your address or phone number.**
+        If you attach a screenshot, cover any personal or card details first.
+        Security problems: please use the Security tab → *Report a vulnerability* instead.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Product page (rate box missing or wrong numbers)
+        - Bag (adding, removing items, coupon, place order)
+        - Address page
+        - Payment page on Myntra
+        - PhonePe payment page (card filling)
+        - Extension window (vault, cards)
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Which Myntra site?
+      options:
+        - Desktop site
+        - Mobile site (phone, or Chrome's device emulation)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What did the extension's box say?
+      description: Copy the exact message, e.g. "Gave up waiting for the "Place order" button after 15 seconds."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product link (optional)
+      placeholder: https://www.myntra.com/31416924
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on chrome://extensions under the extension's name.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 142 on Windows 11

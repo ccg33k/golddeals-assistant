@@ -1,0 +1,33 @@
+# Checks every push and pull request: syntax, tests, and that the release ZIP builds.
+# The built ZIP is attached to the run (Actions tab -> run -> Artifacts) for quick testing.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: npm run check
+      - name: Tests
+        run: npm test
+      - name: CHANGELOG has a section for the manifest version
+        run: node scripts/release-notes.mjs "$(node -p "require('./manifest.json').version")" --check
+      - name: Build the ZIP
+        run: SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: golddeals-assistant-build
+          path: dist/
+          retention-days: 14
